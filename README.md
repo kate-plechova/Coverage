@@ -12,11 +12,31 @@ Raw donor and patient datasets are not included in this repository. Users should
 
 ## Installation
 
-Install Python dependencies:
+The matching code is written in Cython and C++, so the build needs a C++17 compiler with OpenMP support, such as `g++`. Cython itself is installed from `requirements.txt`. Conda is optional: use either of the options below, then build the extensions.
 
+### Option 1: pip and a system compiler
+
+Check that a compiler is available:
+
+    g++ --version
+
+If it is missing, install it (on Debian or Ubuntu: `sudo apt install g++`). Then create an environment and install the dependencies:
+
+    python -m venv .venv
+    source .venv/bin/activate
     pip install -r requirements.txt
 
-Build the Cython extensions from the repository root:
+### Option 2: conda
+
+This option also installs the compiler, so it does not need administrator rights:
+
+    conda create -n coverage -c conda-forge python=3.12 cxx-compiler
+    conda activate coverage
+    pip install -r requirements.txt
+
+### Build the extensions
+
+With the environment active, run from the repository root:
 
     python src/setup_lol_unified.py build_ext --inplace
 
