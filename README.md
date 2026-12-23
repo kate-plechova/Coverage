@@ -72,12 +72,40 @@ The runner currently supports:
 - `HvG`
 - `GvH`
 
-`scenario1` and `scenario2` use their predefined scenario-specific matching rules.
+### `scenario1` - KIR-ligand-mismatched NK-cell therapy
 
-`HvG` and `GvH` use total HLA mismatch limits. For these scenarios, the mismatch threshold can be set with:
+Efficacy may be enhanced by an HLA class I mismatch, while a class II match is
+hypothesized to support persistence of the therapeutic cell. The matching rule is:
+
+- all four `DRB1` and `DQB1` alleles must match;
+- class I (`A`, `B`, `C`) is not used for mismatch counting;
+- the donor and patient KIR values must differ, so the input files need a third
+  column with KIR.
+
+### `scenario2` - HLA-A*02:01-restricted TCR-T therapy
+
+The therapeutic cell needs a shared HLA allele to recognize its target. The
+matching rule is:
+
+- only donors and patients carrying `A*02:01` are included;
+- at least three of the four `A` and `B` alleles must match;
+- `C`, `DRB1` and `DQB1` are not used for mismatch counting;
+- a pair is excluded if the donor is homozygous, at any locus, for an allele that
+  the patient also carries.
+
+Both scenarios follow Israeli et al.
+
+### `HvG` and `GvH`
+
+These scenarios apply a total HLA mismatch limit across all five loci, with no
+per-class rule. Their names denote the direction of HLA inclusion, not the
+direction of the clinical reaction: `GvH` counts donor alleles that are absent in
+the patient, and `HvG` counts patient alleles that are absent in the donor.
+
+The mismatch threshold can be set with:
 
     --mismatch-limit N
-
+    
 ## Available methods
 
 The following optimization modes are available:
